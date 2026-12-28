@@ -1,0 +1,19 @@
+{
+  "name": "Brand Name",
+  "shop": "your-store.myshopify.com",
+  "business_ids": {
+    "1234567890123456": "9876543210987654"
+  },
+  "labels": {},
+  "naming": {
+    "strategists": {
+      "JD": "Jane Doe"
+    },
+    "labels": {
+      "angle": {
+        "bf": "Blood flow"
+      }
+    },
+    "relaunched": {}
+  }
+}
