@@ -20,7 +20,7 @@ BATCH = re.compile(r"^S(\d+)(?:\s*-?\s*H(\d+))?$", re.I)
 SLUG = re.compile(r"^(?:ps|psp|pdp|shocking-discovery)(?:-[\w-]+)?$", re.I)
 FORMAT = re.compile(r"^(?:AI|VSL|UGC|Native Ads?|Static Ads?|Founder|Skit|Montage|Yapper|3RW)\b", re.I)
 IN_TITLE = re.compile(r"\b(?:AI (?:Pixar Song|Song|Drama|VSL|Authority|UGC|Voice ?over|Animation|Mini Movie)|Yapper)\b", re.I)
-VERSION = re.compile(r"(?:^|[\[\s_-])V\s?(\d{1,2})\b", re.I)
+VERSION = re.compile(r"(?:^|[\[\s_|-])V\s?(\d{1,2})\b", re.I)
 HOOKNO = re.compile(r"\bH(?:ook)?[\s_]*(\d{1,2})(?!\d)", re.I)
 NONE = {"", "none", "na", "n/a", "x", "-", "null", "?", "unknown", "tba", "post", "copy", "mp4"}
 SRC = {"name": "Ad name", "adset": "Ad set name (the ad is a raw file name)"}
@@ -128,6 +128,8 @@ def parse(name, adset="", campaign=""):
         if group.get("creative_key") == own.get("creative_key"):
             for k, v in group.items():
                 t.setdefault(k, v)
+    if t.get("strategist") and re.fullmatch(r"S\d+", t.get("creative_no", "")):   # owner came from the ad set
+        t["creative_no"] = f"{t['strategist']} {t['creative_no']}"
     out = {"display": clean(name), "structured": bool(t), **t}
     if t:
         out["script"] = SRC["name" if own else "adset"]
